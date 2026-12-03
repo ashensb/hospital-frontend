@@ -1,15 +1,20 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import api from '../api/axios';
 import { User, Stethoscope, HeartPulse, Shield, ArrowRight, Eye } from 'lucide-react';
 
 export default function Login() {
-  const [role, setRole] = useState('patient');
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // location.state?.role  value  initialRole  set 
+  // state.role === 'staff' නම් Doctor, නැත්නම් Patient
+  const initialRole = location.state?.role === 'staff' ? 'doctor' : 'patient';
+  
+  const [role, setRole] = useState(initialRole);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  
-  const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault(); 
@@ -21,11 +26,11 @@ export default function Login() {
         role: role
       });
 
-      // Token එක සහ User ව save කරගන්න
+      // token and user data save in localstoarge
       localStorage.setItem('token', response.data.access_token);
       localStorage.setItem('user', JSON.stringify(response.data.user));
 
-      // Role එක අනුව අදාළ Dashboard එකට යවන්න
+      // only navigate to the dashboard based on the role
       if (role === 'patient') navigate('/patient-dashboard');
       if (role === 'doctor') navigate('/doctor-dashboard');
       if (role === 'nurse') navigate('/nurse-dashboard');
@@ -36,9 +41,22 @@ export default function Login() {
     }
   };
 
+  // filtering the roles based on the viewType (staff or patient)
+  const allRoles = [
+    { id: 'patient', label: 'Patient', icon: <User size={18} />, showFor: 'patient' },
+    { id: 'doctor', label: 'Doctor', icon: <Stethoscope size={18} />, showFor: 'staff' },
+    { id: 'nurse', label: 'Nurse', icon: <HeartPulse size={18} />, showFor: 'staff' },
+    { id: 'admin', label: 'Admin', icon: <Shield size={18} />, showFor: 'staff' },
+  ];
+
+  // Determine the view type based on the location state or default to 'patient'
+  const viewType = location.state?.role || 'patient';
+
+  const visibleRoles = allRoles.filter(item => item.showFor === viewType);
+
   return (
     <div className="flex h-screen w-full font-sans">
-      {/* වම් පැත්ත (Green Section) */}
+      {/*  (Green Section) */}
       <div className="w-1/3 bg-[#0F4C3A] text-white p-10 flex flex-col justify-between">
         <div>
           <div className="flex items-center gap-3 mb-16">
@@ -61,7 +79,7 @@ export default function Login() {
         </div>
       </div>
 
-      {/* දකුණු පැත්ත (Form Section) */}
+      {/*  (Form Section) */}
       <div className="w-2/3 bg-[#F8F9FA] flex items-center justify-center p-8">
         <div className="w-full max-w-md">
           <h2 className="text-4xl font-bold mb-2 text-[#1F2937]">Sign in</h2>
@@ -71,16 +89,11 @@ export default function Login() {
           <div className="mb-6">
             <label className="block text-sm font-medium text-[#374151] mb-2">I am a</label>
             <div className="flex bg-gray-200 rounded-xl p-1">
-              {[
-                { id: 'patient', label: 'Patient', icon: <User size={18} /> },
-                { id: 'doctor', label: 'Doctor', icon: <Stethoscope size={18} /> },
-                { id: 'nurse', label: 'Nurse', icon: <HeartPulse size={18} /> },
-                { id: 'admin', label: 'Admin', icon: <Shield size={18} /> },
-              ].map((item) => (
+              {visibleRoles.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => setRole(item.id)}
-                  type="button" // මේක add කරන්න ඕන, නැත්නම් form submit වෙනවා
+                  type="button"
                   className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg capitalize text-sm font-medium transition-all ${
                     role === item.id
                       ? 'bg-white shadow-sm text-[#1F2937]'
@@ -160,34 +173,34 @@ export default function Login() {
             </button>
           </form>
 
-          {/* Bottom Link */}
+          {/* Bottom Link  */}
           <div className="mt-8 pt-6 border-t border-gray-200">
             {role === 'patient' && (
-              <p className="text-[#6B7280] text-sm">
+                <p className="text-[#6B7280] text-sm">
                 New to St. Mary's?{' '}
-                <a href="#" className="font-semibold text-[#0F4C3A] hover:underline">
+                <Link to="/register/patient" className="font-semibold text-[#0F4C3A] hover:underline">
                   Create a patient account
-                </a>
-              </p>
-            )}
+                 </Link>
+               </p>
+              )}
 
             {(role === 'doctor' || role === 'nurse') && (
               <p className="text-[#6B7280] text-sm">
                 Joining the clinical staff?{' '}
-                <a href="#" className="font-semibold text-[#0F4C3A] hover:underline">
-                  Request access
-                </a>
-              </p>
+               <Link to={`/register/${role}`} className="font-semibold text-[#0F4C3A] hover:underline">
+                Request access
+               </Link>
+             </p>
             )}
 
             {role === 'admin' && (
               <p className="text-[#6B7280] text-sm">
                 Have an admin invite code?{' '}
-                <a href="#" className="font-semibold text-[#0F4C3A] hover:underline">
+                 <Link to="/register/admin" className="font-semibold text-[#0F4C3A] hover:underline">
                   Request access
-                </a>
+                  </Link>
               </p>
-            )}
+             )}
           </div>
         </div>
       </div>
