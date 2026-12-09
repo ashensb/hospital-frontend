@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   HeartPulse, LayoutDashboard, Calendar, FileText, Activity, LogOut, User,
-  Bell, Search, Menu, X, Settings, ChevronsLeft, ChevronsRight, ChevronDown, Phone
+  Bell, Search, Menu, X, Settings, ChevronsLeft,Building2 , ChevronsRight, ChevronDown, Phone
 } from 'lucide-react';
 
 // Fonts + two helper classes (self-contained so no other file needs to change)
@@ -37,7 +37,7 @@ const menuItems = {
   admin: [
     { name: 'Dashboard', icon: LayoutDashboard, path: '/admin-dashboard' },
     { name: 'Staff Management', icon: User, path: '/admin-dashboard/staff' },
-    { name: 'Billing', icon: FileText, path: '/admin-dashboard/billing' },
+    { name: 'Departments', icon: Building2, path: '/admin-dashboard/departments' },
     { name: 'Settings', icon: Settings, path: '/admin-dashboard/settings' },
   ],
   nurse: [

@@ -7,7 +7,9 @@ import AdminRegister from './pages/register/AdminRegister';
 import ProtectedRoute from './components/ProtectedRoute';
 import PatientDashboard from './pages/dashboards/PatientDashboard';
 import AdminDashboard from './pages/dashboards/AdminDashboard';
-import StaffManagement from './pages/dashboards/StaffManagement';
+import StaffManagement from './pages/admin/StaffManagement';
+import DepartmentManagement from './pages/admin/DepartmentManagement';
+import Settings from './pages/admin/Settings';
 import Home from './pages/Home';
 
 function App() {
@@ -26,7 +28,8 @@ function App() {
         <Route path="/patient-dashboard" element={<PatientDashboard />} />
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
         <Route path="/admin-dashboard/staff" element={<StaffManagement />} />
-        
+        <Route path="/admin-dashboard/departments" element={<DepartmentManagement />} />
+        <Route path="/admin-dashboard/settings" element={<Settings />} />
       </Route>
     </Routes>
   );
