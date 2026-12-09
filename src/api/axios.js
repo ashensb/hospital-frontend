@@ -10,7 +10,7 @@ const api = axios.create({
     withCredentials: true, 
 });
 
-// every request එකට token එක attach කරන්න
+// every request  token  attach 
 api.interceptors.request.use((config) => {
     const token = localStorage.getItem('token');
     if (token) {

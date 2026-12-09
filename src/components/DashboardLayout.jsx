@@ -20,7 +20,7 @@ const readUser = () => {
   }
 };
 
-// Role අනුව Menu Items වෙනස් වෙනවා
+// Menu items for each user role
 const menuItems = {
   patient: [
     { name: 'Dashboard', icon: LayoutDashboard, path: '/patient-dashboard' },
